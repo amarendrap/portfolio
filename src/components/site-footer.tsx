@@ -1,0 +1,1 @@
+export function SiteFooter(){return <footer className="site-footer"><div className="container footer-inner"><span>© {new Date().getFullYear()} Amarendra Pattnaik</span><span>Leadership. Technology. Innovation. Impact.</span></div></footer>}

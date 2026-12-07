@@ -1,0 +1,3 @@
+import type { Metadata } from "next";
+export const metadata:Metadata={title:"Contact"};
+export default function ContactPage(){return <section className="page container"><p className="eyebrow">Start a conversation</p><h1>Let’s connect.</h1><p className="lead">For professional conversations, collaboration and community initiatives, reach out by email or LinkedIn.</p><div className="contact-links"><a className="button button-gold" href="mailto:amarendra.pattnaik@hotmail.com">Email Amarendra</a><a className="button button-outline" href="https://www.linkedin.com/in/amarendrap" target="_blank" rel="noreferrer">LinkedIn ↗</a></div><p className="small-note">Confirm which contact details you want displayed publicly before launch.</p></section>}

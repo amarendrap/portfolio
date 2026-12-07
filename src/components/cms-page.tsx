@@ -1,0 +1,3 @@
+import { getPageByUri } from "@/lib/wordpress";
+type Props={slug:string;fallbackTitle:string;fallbackDescription:string};
+export async function CmsPage({slug,fallbackTitle,fallbackDescription}:Props){const page=await getPageByUri(`/${slug}/`);return <section className="page container"><p className="eyebrow">Amarendra Pattnaik · Portfolio</p><h1>{page?.title??fallbackTitle}</h1>{page?.content?<article className="cms-content" dangerouslySetInnerHTML={{__html:page.content}}/>:<p className="lead">{fallbackDescription}</p>}{!process.env.WORDPRESS_URL&&<p className="small-note">WordPress is not connected yet. Add your CMS URL to the deployment environment variables.</p>}</section>}
