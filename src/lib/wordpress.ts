@@ -1,6 +1,0 @@
-import { GraphQLClient, gql } from "graphql-request";
-export type WpPage={title:string;uri:string;content?:string|null};
-const endpoint=process.env.WORDPRESS_GRAPHQL_URL||(process.env.WORDPRESS_URL?`${process.env.WORDPRESS_URL.replace(/\/$/,"")}/graphql`:"");
-function getClient(){if(!endpoint)return null;const headers:Record<string,string>={};if(process.env.WORDPRESS_API_TOKEN)headers.Authorization=`Bearer ${process.env.WORDPRESS_API_TOKEN}`;return new GraphQLClient(endpoint,{headers});}
-export async function getPageByUri(uri:string):Promise<WpPage|null>{const client=getClient();if(!client)return null;const query=gql`query PortfolioPage($uri: ID!){page(id:$uri,idType:URI){title uri content}}`;try{const data=await client.request<{page:WpPage|null}>(query,{uri});return data.page;}catch(error){console.error("WordPress page query failed:",error);return null;}}
-export async function getLatestPages():Promise<WpPage[]>{const client=getClient();if(!client)return [];const query=gql`query PortfolioLatestPages{pages(first:3,where:{status:PUBLISH}){nodes{title uri}}}`;try{const data=await client.request<{pages:{nodes:WpPage[]}}>(query);return data.pages.nodes;}catch(error){console.error("WordPress latest pages query failed:",error);return [];}}
