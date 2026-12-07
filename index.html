@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amarendra P | Portfolio</title>
+  <meta name="description" content="Personal portfolio of Amarendra P: projects, skills and contact information.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="#home">amarendrap</a>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    <nav id="nav">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button id="theme-toggle" aria-label="Toggle dark/light theme">&#9680;</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="home" class="hero">
+      <p class="eyebrow">Hello, I'm</p>
+      <h1>Amarendra P</h1>
+      <p class="tagline">Software developer building clean, reliable and user-friendly applications.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I enjoy turning ideas into well-crafted software. This site pulls my latest work straight from GitHub, so it is always up to date.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="chips">
+        <li>JavaScript</li><li>HTML &amp; CSS</li><li>Python</li><li>Git &amp; GitHub</li><li>REST APIs</li><li>SQL</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <p class="muted">Live from <a href="https://github.com/amarendrap">github.com/amarendrap</a></p>
+      <div id="repo-grid" class="grid" aria-live="polite"><p class="muted">Loading projects…</p></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Want to work together or just say hi? Reach out via GitHub.</p>
+      <a class="btn primary" href="https://github.com/amarendrap" target="_blank" rel="noopener noreferrer">github.com/amarendrap</a>
+    </section>
+  </main>
+
+  <footer><p>&copy; <span id="year"></span> Amarendra P. All rights reserved.</p></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
